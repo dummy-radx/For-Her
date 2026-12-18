@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AmbientParticles from '../components/AmbientParticles'
 import './HomePage.css'
@@ -101,10 +101,30 @@ const WORLDS = [
 ]
 
 export default function HomePage() {
+  const [letterState, setLetterState] = useState('sealed') // 'sealed' | 'opening' | 'open'
+
   useEffect(() => {
     document.title = 'For Sreeparna · A Love Letter in Five Worlds'
     document.body.style.overflow = ''
   }, [])
+
+  useEffect(() => {
+    if (letterState !== 'opening') return
+    const timer = window.setTimeout(() => {
+      setLetterState('open')
+    }, 820)
+    return () => window.clearTimeout(timer)
+  }, [letterState])
+
+  const handleOpenLetter = () => {
+    if (letterState === 'sealed') {
+      setLetterState('opening')
+    }
+  }
+
+  const handleResealLetter = () => {
+    setLetterState('sealed')
+  }
 
   const handleCardMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -130,44 +150,107 @@ export default function HomePage() {
         </header>
 
         <section className="letter-section" aria-label="A love letter for Sreeparna">
-          <article className="letter-card">
-            <div className="letter-corner letter-corner--tl" aria-hidden="true" />
-            <div className="letter-corner letter-corner--tr" aria-hidden="true" />
-            <div className="letter-corner letter-corner--bl" aria-hidden="true" />
-            <div className="letter-corner letter-corner--br" aria-hidden="true" />
+          {letterState !== 'open' ? (
+            <div className={`envelope-stage envelope-stage--${letterState}`}>
+              <button
+                type="button"
+                className="envelope-button"
+                onClick={handleOpenLetter}
+                aria-expanded={false}
+                aria-label="Break the wax seal to open your love letter"
+              >
+                <div className="envelope" aria-hidden="true">
+                  <div className="envelope-back" />
 
-            <p className="letter-salutation">My dearest Sreeparna,</p>
+                  <div className="envelope-sheet">
+                    <span className="envelope-sheet-salutation">My dearest Sreeparna,</span>
+                    <span className="envelope-sheet-line" />
+                    <span className="envelope-sheet-line envelope-sheet-line--mid" />
+                    <span className="envelope-sheet-line envelope-sheet-line--short" />
+                  </div>
 
-            <div className="letter-body">
-              <p>
-                Sometimes plain words feel too small for the way you light up my world. You have
-                this effortless way of turning ordinary hours into places I never want to leave —
-                a laugh that softens the heaviest days, a warmth that feels like coming home, and
-                a kindness that makes everything around you bloom a little brighter.
-              </p>
+                  <div className="envelope-pocket" />
 
-              <p>
-                So I gathered five small worlds and kept them here for you, all under one midnight
-                sky. There is a quiet valley where flowers dream and fireflies drift through the
-                dusk; a single rose woven out of <em>“I love you”</em> in a hundred and seventeen
-                languages — because even one lifetime and one tongue will never be enough to tell
-                you; four thousand birds gathering into a beating heart; a bouquet of thirty-six
-                roses that will never wilt; and one tree that lives through every season, the way
-                I want to live through every season with you.
-              </p>
+                  <div className="envelope-flap-wrap">
+                    <div className="envelope-flap" />
+                  </div>
 
-              <p>
-                Whenever you miss me, whenever the world feels loud, or whenever you just want to
-                watch something pretty unfold in the dark, come back here. Every petal, every
-                spark of light, and every line of this little corner of the internet is yours.
-              </p>
+                  <div className="wax-seal">
+                    <div className="wax-seal-ring" />
+                    <svg className="wax-seal-heart" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 20.6s-7.4-4.7-9.1-9.1C1.7 8.1 4.2 4.8 7.5 4.8c2 0 3.5 1.1 4.5 2.5 1-1.4 2.5-2.5 4.5-2.5 3.3 0 5.8 3.3 4.6 6.7-1.7 4.4-9.1 9.1-9.1 9.1Z" />
+                    </svg>
+                  </div>
+
+                  <div className="envelope-label">
+                    <span className="envelope-to">For my dearest</span>
+                    <span className="envelope-name">Sreeparna</span>
+                  </div>
+                </div>
+              </button>
+
+              <p className="envelope-hint">Tap the seal to open</p>
             </div>
+          ) : (
+            <article className="letter-card letter-card--revealed">
+              <div className="letter-corner letter-corner--tl" aria-hidden="true" />
+              <div className="letter-corner letter-corner--tr" aria-hidden="true" />
+              <div className="letter-corner letter-corner--bl" aria-hidden="true" />
+              <div className="letter-corner letter-corner--br" aria-hidden="true" />
 
-            <footer className="letter-closing">
-              <p className="letter-signoff">Always yours, in every season and every language,</p>
-              <p className="letter-signature">Yours forever ♥</p>
-            </footer>
-          </article>
+              <p className="letter-salutation">My dearest Sreeparna,</p>
+
+              <div className="letter-body">
+                <p>
+                  These last ten months with you have honestly been the happiest, warmest, and most
+                  special months of my life. Every single day with you reminds me how lucky I am that
+                  we found each other. You are my puchu, my cutu, my bubu, my princess, my wifey, and
+                  my whole heart. Just hearing your laugh or seeing your smile can turn my entire day
+                  around, and loving you feels like the easiest, most natural thing I have ever done.
+                </p>
+
+                <p>
+                  I also want to say I am truly sorry for the times I made you feel distant by
+                  missing the little things that mean so much to you. You deserve to feel adored,
+                  heard, and cherished in every tiny detail, never left wondering for even a second.
+                  I always try my best to keep you happy, and I promise you that I am going to be
+                  better. I want to pay closer attention to all the little things you love, to show
+                  up for you in the ways that make your eyes light up, and to never let you feel
+                  anything less than completely loved.
+                </p>
+
+                <p>
+                  Because the truth is, I know in my heart that we are meant to be. Not just for
+                  these past ten months, not just for right now, but for forever. So I put together
+                  these five little worlds here just for you, my love. A quiet garden where flowers
+                  dream, a rose made out of <em>“I love you”</em> in 117 languages, four thousand
+                  birds coming together to form a heart, a bouquet of thirty six roses that will
+                  never fade, and one tree living through every season, just like I want to spend
+                  every season of my life right beside you.
+                </p>
+
+                <p>
+                  Whenever you miss me, whenever you want to smile, or whenever you just want to be
+                  reminded of how deeply you are loved, come right back here. I love you more than
+                  words could ever hold, and I will choose you again and again, forever.
+                </p>
+              </div>
+
+              <footer className="letter-closing">
+                <button
+                  type="button"
+                  className="letter-reseal-btn"
+                  onClick={handleResealLetter}
+                >
+                  Seal again
+                </button>
+                <div className="letter-closing-sign">
+                  <p className="letter-signoff">Always and forever yours,</p>
+                  <p className="letter-signature">Yours forever, Ishan ♥</p>
+                </div>
+              </footer>
+            </article>
+          )}
         </section>
 
         <section className="worlds-section" aria-labelledby="worlds-heading">

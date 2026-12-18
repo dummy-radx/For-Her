@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>The language of love · Part 2</title>
+<html lang="en"><head><meta charset="utf-8"><title>4,000 Birds, One Heart</title>
 <!-- Noto fonts for all 117 scripts (loaded from the jsDelivr CDN, weight 600) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-naskh-arabic@5.3.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.3.0/600.css">
@@ -33,29 +33,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff}
 body{display:flex;align-items:center;justify-content:center}
 #stage{position:relative;flex:none;width:720px;height:1280px;transform:scale(var(--s,1));transform-origin:center center}
 canvas{position:absolute;inset:0;width:720px;height:1280px}
-.hud{position:absolute;font:10.5px/1.55 JB;color:rgba(255,255,255,.55);letter-spacing:1px;white-space:pre}
-.hud b{font-weight:400;color:#ff2a43} .hud i{font-style:normal;color:#38ff74}
-#tl{top:34px;left:30px} #tr{top:34px;right:30px;text-align:right} #bl{bottom:34px;left:30px} #br{bottom:34px;right:30px;text-align:right}
-.corner{position:absolute;width:16px;height:16px;border-color:rgba(255,255,255,.35);border-style:solid}
-.ov{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
-#big{top:150px;font:600 46px/1.1 SG;letter-spacing:-1px;opacity:0}
-#big i{font-style:normal;color:#ff2a43}
-#mid{top:150px;font:12px JB;letter-spacing:3px;color:rgba(255,255,255,.75);opacity:0}
-#mid b{color:#ff2a43;font-weight:400}
-#end{bottom:190px;opacity:0}
-#end .a{font:600 38px/1.15 SG;letter-spacing:-.5px}
-#end .b{font:12px JB;letter-spacing:4px;color:#ff2a43;margin-top:12px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
 <div id="stage">
 <canvas id="gl"></canvas>
-<div class="corner" style="top:22px;left:18px;border-width:1px 0 0 1px"></div><div class="corner" style="top:22px;right:18px;border-width:1px 1px 0 0"></div>
-<div class="corner" style="bottom:22px;left:18px;border-width:0 0 1px 1px"></div><div class="corner" style="bottom:22px;right:18px;border-width:0 1px 1px 0"></div>
-<div class="hud" id="tl"></div><div class="hud" id="tr"></div><div class="hud" id="bl"></div><div class="hud" id="br">@arpita_techai</div>
-<div class="ov" id="big">4,000 birds<i>.</i></div>
-<div class="ov" id="mid">“I LOVE YOU” · <b>117</b> LANGUAGES</div>
-<div class="ov" id="end"><div class="a">The language of love</div><div class="b">PART 02</div></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -389,20 +371,6 @@ function cameraAt(t) {
   camera.position.set(Math.sin(az) * Math.cos(el) * d, ty + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d); camera.lookAt(0, ty, 0);
 }
 
-// ------------------------------------------------------------------ HUD
-const $ = id => document.getElementById(id);
-const pad = (n, k) => String(n).padStart(k, '0');
-function hud(t) {
-  const f = Math.round(t * FPS), phase = t < TD0 ? 'FLOCK' : t < FORM1 ? 'ASSEMBLE' : t < VAN0 ? 'HOLD' : 'DISSOLVE';
-  const live = t < TD0 ? 0 : Math.round(NP * Math.min(1, sm(TD0, FORM1, t)));
-  $('tl').innerHTML = `LOVE_v2.toe\nframe   ${pad(f, 4)} / 0600\nstate   <b>${phase}</b>`;
-  $('tr').innerHTML = `birds    ${t < TD1 + 0.3 ? '4,000' : '0'}\npoints   <i>${live.toLocaleString('en-US')}</i>\nnoise    ${(0.35 + 0.25 * Math.sin(t * 0.7)).toFixed(3)}`;
-  $('bl').innerHTML = `rot.y  ${(heartRot(t) * 57.2958).toFixed(1)}°\nfeedback ${feedback.uniforms.damp.value.toFixed(2)}`;
-  $('big').style.opacity = sm(0.05, 0.35, t) * (1 - sm(3.4, 3.9, t));
-  $('mid').style.opacity = sm(9.0, 9.6, t) * (1 - sm(14.0, 14.5, t));
-  $('end').style.opacity = sm(17.6, 18.3, t);
-}
-
 // ------------------------------------------------------------------ time
 function setTime(t) {
   const target = Math.round(Math.min(t, 7.0) * FPS * SUB); let cur = Math.round(simT * FPS * SUB);
@@ -415,7 +383,7 @@ function setTime(t) {
   feedback.uniforms.damp.value = window.STILL ? 0 : 0.5 * (1 - sm(3.6, 4.6, t));
   core.visible = t > FORM0 + 1.2 && t < VAN0 + 0.8;
   core.scale.setScalar(1.5 * HS_ * 0.955); core.rotation.y = heartRot(t);
-  cameraAt(t); hud(t); composer.render();
+  cameraAt(t); composer.render();
 }
 window.setTime = setTime;
 window.ready = (async () => { await buildMasks(); layout(); buildParticles(); buildWords(); initFlock(); await document.fonts.ready; setTime(0); return { birds: NB, points: NP, words: WD.length }; })();

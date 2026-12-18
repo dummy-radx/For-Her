@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import ExperienceChrome from '../components/ExperienceChrome'
 
-export default function IframeExperience({ src, title, hint }) {
+export default function IframeExperience({ src, title }) {
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -25,7 +25,7 @@ export default function IframeExperience({ src, title, hint }) {
         }}
         allow="fullscreen"
       />
-      <ExperienceChrome title={title} hint={hint} />
+      <ExperienceChrome />
     </div>
   )
 }

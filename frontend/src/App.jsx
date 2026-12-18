@@ -43,7 +43,6 @@ export default function App() {
               <IframeExperience
                 src="/experiences/love-heart-td/index.html"
                 title="4,000 Birds, One Heart"
-                hint="4,000 birds · 460,000 particles · 117 languages"
               />
             }
           />
@@ -53,7 +52,6 @@ export default function App() {
               <IframeExperience
                 src="/experiences/one-tree-four-seasons/index.html"
                 title="One Tree, Four Seasons"
-                hint="Drag to orbit · Scroll to zoom · Space for next season"
               />
             }
           />

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import './ExperienceChrome.css'
 
-export default function ExperienceChrome({ title, hint, theme = 'dark' }) {
+export default function ExperienceChrome({ theme = 'dark' }) {
   return (
     <div className={`exp-chrome exp-chrome--${theme}`}>
       <Link to="/" className="exp-back-pill" aria-label="Return to Sreeparna's letter">
@@ -10,8 +10,6 @@ export default function ExperienceChrome({ title, hint, theme = 'dark' }) {
         </svg>
         <span>Back to letter</span>
       </Link>
-      {title && <div className="exp-title-tag">{title}</div>}
-      {hint && <div className="exp-hint-pill">{hint}</div>}
     </div>
   )
 }

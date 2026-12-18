@@ -10,39 +10,27 @@ const Icon = {
 }
 
 export default function Overlay() {
-  const { started, scrolled, focus, sound, set } = useValley()
+  const { focus, sound, set } = useValley()
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
   return (
     <div className="ui">
       <header className="bar">
-        <span className="brand">Where flowers dream<small>Step into a world that blooms for Sreeparna</small></span>
+        <Link to="/" className="pill back-home" title="Back to letter">
+          {Icon.back}<span>Back to letter</span>
+        </Link>
         <nav>
-          <Link to="/" className="pill back-home" title="Back to letter">
-            {Icon.back}<span>Letter</span>
-          </Link>
-          <button className="pill" onClick={toggleSound} aria-pressed={sound} title="Nature sounds">
-            {sound ? Icon.soundOn : Icon.soundOff}<span>{sound ? 'Sound on' : 'Sound off'}</span>
+          <button className="pill icon" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Mute sound' : 'Play sound'} title={sound ? 'Sound on' : 'Sound off'}>
+            {sound ? Icon.soundOn : Icon.soundOff}
           </button>
           <button className="pill icon" onClick={toggleFull} aria-label="Fullscreen" title="Fullscreen">{Icon.full}</button>
         </nav>
       </header>
 
-      <div className={`scroll-hint ${started && scrolled < 0.02 && !focus ? 'on' : ''}`}>
-        <span className="track"><span className="dot" /></span>
-        <span>Scroll to wander · tap a flower</span>
-      </div>
-
-      <div className="journey" aria-hidden="true"><span style={{ transform: `scaleY(${scrolled})` }} /></div>
-
       <div className={`focus-card ${focus ? 'on' : ''}`}>
         {focus && (
-          <>
-            <strong>{focus.name}</strong>
-            <em>{focus.latin}</em>
-            <button className="pill" onClick={() => set({ focus: null })}>Return to the path</button>
-          </>
+          <button className="pill" onClick={() => set({ focus: null })}>Return to the path</button>
         )}
       </div>
     </div>

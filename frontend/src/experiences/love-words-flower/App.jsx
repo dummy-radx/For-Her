@@ -47,10 +47,7 @@ export default function LoveWordsFlowerExperience() {
       >
         {data && <Experience key={playId} atlas={data.atlas} flower={data.flower} playId={playId} />}
       </Canvas>
-      <ExperienceChrome
-        title="The Language of Love"
-        hint="Drag to rotate · Scroll to zoom · Press R to bloom again"
-      />
+      <ExperienceChrome />
     </div>
   )
 }

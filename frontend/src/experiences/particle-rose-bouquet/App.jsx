@@ -75,10 +75,7 @@ export default function ParticleRoseBouquetExperience() {
         </div>
         {progress !== null && <div className="progress" style={{ transform: `scaleX(${progress})` }} />}
       </div>
-      <ExperienceChrome
-        title="A Bouquet of 36 Roses"
-        hint="Space to pause · R to replay · F for fullscreen"
-      />
+      <ExperienceChrome />
     </div>
   )
 }

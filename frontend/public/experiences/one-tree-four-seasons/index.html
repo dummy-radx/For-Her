@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One tree · four seasons · @arpita_techai</title>
+<title>One Tree, Four Seasons</title>
 <!--
   One tree, four seasons, made with three.js by @arpita_techai (instagram.com/arpita_techai)
   Drag to look around, scroll to zoom. Press "Next season" (or the Space key) to send the next season
@@ -13,14 +13,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05060a;color:#fff;f
 #ui{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
 button{white-space:nowrap;font:600 14px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(6px)}
 button:hover{background:rgba(255,255,255,.2)}
-#season{font:600 13px system-ui,sans-serif;letter-spacing:3px;opacity:.85;min-width:120px;text-align:center}
-#wm{position:fixed;right:18px;bottom:14px;font:600 13px system-ui,sans-serif;opacity:.55;letter-spacing:.5px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
 <canvas id="gl"></canvas>
-<div id="ui"><span id="season">GROWING</span><button id="next">Next season ▸</button><button id="again">↺ Grow again</button></div>
-<div id="wm">@arpita_techai</div>
+<div id="ui"><button id="next">Next season ▸</button><button id="again">↺ Grow again</button></div>
 <script type="module">
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -396,7 +393,6 @@ function frame() {
   // the moon stays up and to the right of wherever you look (it is very far away)
   const f = new THREE.Vector3().subVectors(controls.target, camera.position).setY(0).normalize(), ma = 0.2, me = 0.3;
   SKY.uMoon.value.set((f.x * Math.cos(ma) - f.z * Math.sin(ma)) * Math.cos(me), Math.sin(me), (f.x * Math.sin(ma) + f.z * Math.cos(ma)) * Math.cos(me)).normalize();
-  document.getElementById('season').textContent = t < GROW ? 'GROWING' : next === 0 ? 'WINTER' : NAMES[next % 4];
   controls.update(); composer.render();
   requestAnimationFrame(frame);
 }

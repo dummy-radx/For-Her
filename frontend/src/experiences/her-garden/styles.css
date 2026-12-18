@@ -17,7 +17,6 @@
 .garden-shell canvas { display: block; touch-action: none; }
 
 .garden-shell .ui { position: fixed; inset: 0; pointer-events: none; text-shadow: var(--shadow); z-index: 20; }
-.garden-shell .ui::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(rgba(20, 40, 50, 0.22), transparent); }
 .garden-shell .bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: clamp(14px, 2.4vw, 28px) clamp(16px, 3vw, 36px); }
 .garden-shell .brand { display: flex; flex-direction: column; gap: 4px; font: 500 italic 22px/1 var(--serif); letter-spacing: 0.01em; }
 .garden-shell .brand small { font: 400 12px/1.3 var(--sans); font-style: normal; color: var(--soft); letter-spacing: 0.02em; }
