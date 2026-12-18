@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import AmbientParticles from '../components/AmbientParticles'
 import './HomePage.css'
 
@@ -95,11 +95,17 @@ const WORLDS = [
 
 export default function HomePage() {
   const [letterState, setLetterState] = useState('sealed') // 'sealed' | 'opening' | 'open'
+  const { hash } = useLocation()
 
   useEffect(() => {
     document.title = 'For Sreeparna · A Love Letter in Five Worlds'
     document.body.style.overflow = ''
-  }, [])
+    if (hash === '#worlds') {
+      requestAnimationFrame(() => {
+        document.getElementById('worlds')?.scrollIntoView({ behavior: 'auto', block: 'start' })
+      })
+    }
+  }, [hash])
 
   useEffect(() => {
     if (letterState !== 'opening') return
@@ -246,7 +252,7 @@ export default function HomePage() {
           )}
         </section>
 
-        <section className="worlds-section" aria-labelledby="worlds-heading">
+        <section id="worlds" className="worlds-section" aria-labelledby="worlds-heading">
           <div className="worlds-header">
             <p className="worlds-eyebrow">STEP INSIDE</p>
             <h2 id="worlds-heading" className="worlds-title">

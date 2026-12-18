@@ -62,11 +62,11 @@ export default function ExperienceChrome({
 }) {
   return (
     <div className={`exp-chrome exp-chrome--${theme}`}>
-      <Link to="/" className="exp-back-pill" aria-label="Return to Sreeparna's letter">
+      <Link to="/#worlds" className="exp-back-pill" aria-label="Back to home">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span>Back to letter</span>
+        <span>Back to home</span>
       </Link>
 
       {actions && actions.length > 0 && (

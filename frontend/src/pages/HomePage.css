@@ -551,6 +551,7 @@
 
 /* Five Worlds Section */
 .worlds-section {
+  scroll-margin-top: clamp(24px, 4vh, 44px);
   animation: fadeRise 1.15s ease 0.28s both;
 }
 

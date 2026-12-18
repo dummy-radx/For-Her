@@ -74,8 +74,8 @@ export default function Overlay() {
   return (
     <div className="ui">
       <header className="bar">
-        <Link to="/" className="pill back-home" title="Back to letter">
-          {Icon.back}<span>Back to letter</span>
+        <Link to="/#worlds" className="pill back-home" title="Back to home">
+          {Icon.back}<span>Back to home</span>
         </Link>
         <nav>
           <button className="pill icon" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Mute sound' : 'Play sound'} title={sound ? 'Sound on' : 'Sound off'}>
