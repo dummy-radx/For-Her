@@ -1,0 +1,59 @@
+.garden-shell {
+  --ink: #ffffff;
+  --soft: rgba(255, 255, 255, 0.82);
+  --glass: rgba(255, 255, 255, 0.16);
+  --glass-line: rgba(255, 255, 255, 0.38);
+  --shadow: 0 1px 2px rgba(10, 30, 20, 0.45), 0 0 16px rgba(10, 30, 20, 0.35);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #cfe3ee;
+  font: 15px/1.5 var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.garden-shell canvas { display: block; touch-action: none; }
+
+.garden-shell .ui { position: fixed; inset: 0; pointer-events: none; text-shadow: var(--shadow); z-index: 20; }
+.garden-shell .ui::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(rgba(20, 40, 50, 0.22), transparent); }
+.garden-shell .bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: clamp(14px, 2.4vw, 28px) clamp(16px, 3vw, 36px); }
+.garden-shell .brand { display: flex; flex-direction: column; gap: 4px; font: 500 italic 22px/1 var(--serif); letter-spacing: 0.01em; }
+.garden-shell .brand small { font: 400 12px/1.3 var(--sans); font-style: normal; color: var(--soft); letter-spacing: 0.02em; }
+.garden-shell .bar nav { display: flex; gap: 8px; align-items: center; }
+.garden-shell .pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink);
+  font: 600 14px/1 var(--sans); cursor: pointer; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition: background 0.25s, border-color 0.25s; text-shadow: none; text-decoration: none;
+}
+.garden-shell .pill:hover { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.7); }
+.garden-shell .pill:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.garden-shell .pill.icon { width: 44px; padding: 0; justify-content: center; }
+.garden-shell .pill svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+.garden-shell .scroll-hint { position: absolute; left: 50%; bottom: clamp(14px, 3vh, 28px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: var(--soft); opacity: 0; transition: opacity 1s ease; white-space: nowrap; }
+.garden-shell .scroll-hint.on { opacity: 1; }
+.garden-shell .track { width: 18px; height: 28px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 12px; position: relative; }
+.garden-shell .dot { position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #fff; animation: garden-wheel 2s ease-in-out infinite; }
+@keyframes garden-wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+.garden-shell .journey { position: absolute; right: clamp(14px, 2vw, 26px); top: 50%; height: 120px; width: 2px; margin-top: -60px; background: rgba(255, 255, 255, 0.3); border-radius: 2px; overflow: hidden; }
+.garden-shell .journey span { display: block; width: 100%; height: 100%; background: #fff; transform-origin: top; }
+
+.garden-shell .focus-card { position: absolute; left: clamp(16px, 3vw, 36px); bottom: clamp(16px, 4vh, 40px); display: flex; flex-direction: column; gap: 2px; align-items: flex-start; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s; }
+.garden-shell .focus-card.on { opacity: 1; transform: none; }
+.garden-shell .focus-card strong { font: 500 italic 30px/1.05 var(--serif); }
+.garden-shell .focus-card em { font-style: italic; color: var(--soft); margin-bottom: 12px; }
+
+@media (max-width: 600px) {
+  .garden-shell .pill span { display: none; }
+  .garden-shell .pill:not(.icon) { width: 44px; padding: 0; justify-content: center; }
+  .garden-shell .pill.back-home span { display: inline; }
+  .garden-shell .pill.back-home { width: auto; padding: 0 12px; }
+  .garden-shell .focus-card .pill span { display: inline; }
+  .garden-shell .focus-card .pill { width: auto; padding: 0 16px; }
+  .garden-shell .journey { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .garden-shell .dot { animation: none; } }

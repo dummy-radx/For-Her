@@ -1,0 +1,10 @@
+.flower-shell {
+  position: fixed;
+  inset: 0;
+  background: #050205;
+  overflow: hidden;
+}
+.flower-shell canvas {
+  display: block;
+  touch-action: none;
+}

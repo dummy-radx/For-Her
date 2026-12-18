@@ -1,0 +1,476 @@
+.home-root {
+  --bg: #07040a;
+  --surface: rgba(18, 11, 20, 0.66);
+  --surface-hover: rgba(28, 16, 30, 0.78);
+  --ink: #fdf6f7;
+  --ink-soft: rgba(250, 234, 238, 0.76);
+  --ink-muted: rgba(235, 208, 216, 0.52);
+  --rose: #ff3b5c;
+  --rose-soft: #ff9eb1;
+  --gold: #f4d6a0;
+  --line: rgba(255, 214, 224, 0.14);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 680px at 50% -10%, rgba(168, 22, 58, 0.22), transparent 62%),
+    radial-gradient(820px 520px at 85% 32%, rgba(114, 52, 92, 0.16), transparent 65%),
+    radial-gradient(760px 520px at 14% 72%, rgba(212, 152, 90, 0.09), transparent 65%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-aurora {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+.home-aurora--rose {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 42, 78, 0.34), transparent 70%);
+}
+
+.home-aurora--gold {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(244, 202, 134, 0.2), transparent 70%);
+}
+
+.home-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vh, 104px) clamp(20px, 4vw, 40px) 72px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vh, 68px);
+  animation: fadeRise 0.9s ease both;
+}
+
+.hero-eyebrow {
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  opacity: 0.82;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(56px, 10vw, 96px);
+  line-height: 1.05;
+  color: #fff6f8;
+  text-shadow:
+    0 0 38px rgba(255, 58, 94, 0.32),
+    0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.hero-bengali {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.6vw, 24px);
+  letter-spacing: 0.06em;
+  color: var(--rose-soft);
+  opacity: 0.88;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px auto 0;
+  max-width: 240px;
+}
+
+.hero-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 198, 210, 0.4), transparent);
+}
+
+.hero-divider i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* Love Letter Card */
+.letter-section {
+  max-width: 760px;
+  margin: 0 auto clamp(68px, 10vh, 112px);
+  animation: fadeRise 1.05s ease 0.14s both;
+}
+
+.letter-card {
+  position: relative;
+  padding: clamp(32px, 5vw, 60px) clamp(24px, 5.5vw, 64px);
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(26, 14, 24, 0.72), rgba(13, 8, 16, 0.78));
+  border: 1px solid rgba(255, 196, 212, 0.18);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 232, 238, 0.12);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+}
+
+.letter-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(244, 214, 160, 0.42);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.letter-corner--tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; border-radius: 3px 0 0 0; }
+.letter-corner--tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; border-radius: 0 3px 0 0; }
+.letter-corner--bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; border-radius: 0 0 0 3px; }
+.letter-corner--br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; border-radius: 0 0 3px 0; }
+
+.letter-salutation {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 34px);
+  line-height: 1.2;
+  color: #fff3f5;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.2vw, 22px);
+  line-height: 1.72;
+  color: rgba(253, 240, 243, 0.88);
+  letter-spacing: 0.005em;
+}
+
+.letter-body p {
+  margin: 0;
+}
+
+.letter-body em {
+  color: var(--rose-soft);
+  font-style: italic;
+}
+
+.letter-closing {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 210, 222, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.letter-signoff {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-soft);
+}
+
+.letter-signature {
+  margin: 0;
+  font-family: var(--script);
+  font-size: clamp(32px, 4.4vw, 42px);
+  line-height: 1.1;
+  color: var(--gold);
+  text-shadow: 0 0 22px rgba(244, 214, 160, 0.26);
+}
+
+/* Five Worlds Section */
+.worlds-section {
+  animation: fadeRise 1.15s ease 0.28s both;
+}
+
+.worlds-header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.worlds-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--rose-soft);
+  opacity: 0.85;
+}
+
+.worlds-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.1;
+  color: #fff6f8;
+}
+
+.worlds-lead {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+/* First 3 cards span 2 columns each (3 across); last 2 cards span 3 columns each (2 balanced across) */
+.world-card:nth-child(1),
+.world-card:nth-child(2),
+.world-card:nth-child(3) {
+  grid-column: span 2;
+}
+
+.world-card:nth-child(4),
+.world-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.world-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    var(--card-accent, rgba(255, 62, 98, 0.22)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.world-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  border-color: var(--card-border, rgba(255, 130, 155, 0.45));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+.world-card:hover::before {
+  opacity: 1;
+}
+
+.world-card:focus-visible {
+  outline: 2px solid var(--rose-soft);
+  outline-offset: 3px;
+}
+
+.world-card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.world-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  opacity: 0.78;
+}
+
+.world-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 224, 232, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--rose-soft);
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.world-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.world-card:hover .world-icon {
+  transform: scale(1.06);
+  border-color: var(--card-border, rgba(255, 130, 155, 0.45));
+  color: #fff;
+}
+
+.world-card-body {
+  position: relative;
+}
+
+.world-title {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.12;
+  color: #fff6f8;
+}
+
+.world-subtitle {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--rose-soft);
+  letter-spacing: 0.02em;
+}
+
+.world-desc {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.world-card-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 220, 230, 0.09);
+}
+
+.world-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.world-enter {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.world-card:hover .world-enter {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+
+/* Footer */
+.home-footer {
+  margin-top: 72px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .worlds-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .world-card:nth-child(n) {
+    grid-column: span 1;
+  }
+  .world-card:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .worlds-grid {
+    grid-template-columns: 1fr;
+  }
+  .world-card:nth-child(n) {
+    grid-column: span 1;
+  }
+  .letter-closing {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .letter-section,
+  .worlds-section {
+    animation: none;
+  }
+}
