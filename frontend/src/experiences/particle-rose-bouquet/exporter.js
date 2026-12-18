@@ -38,7 +38,7 @@ export async function exportVideo({ canvas, fps = 30, duration = 30, renderAt, o
       }
       await enc.flush()
       muxer.finalize()
-      download(new Blob([muxer.target.buffer], { type: 'video/mp4' }), `rose-bouquet-${width}x${height}-${fps}fps.mp4`)
+      download(new Blob([muxer.target.buffer], { type: 'video/mp4' }), `sunflower-bouquet-${width}x${height}-${fps}fps.mp4`)
       return
     }
   }
@@ -61,5 +61,5 @@ export async function exportVideo({ canvas, fps = 30, duration = 30, renderAt, o
   })
   rec.stop()
   await stopped
-  download(new Blob(chunks, { type: mime }), `rose-bouquet-${width}x${height}.${mime.includes('mp4') ? 'mp4' : 'webm'}`)
+  download(new Blob(chunks, { type: mime }), `sunflower-bouquet-${width}x${height}.${mime.includes('mp4') ? 'mp4' : 'webm'}`)
 }

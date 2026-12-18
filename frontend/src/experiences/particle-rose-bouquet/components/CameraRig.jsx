@@ -2,7 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
 // width × height of the bouquet that must stay in frame (world units)
-const BOX_W = 8.6, BOX_H = 12.2
+const BOX_W = 9.4, BOX_H = 12.8
 const target = new THREE.Vector3()
 // dev only: ?m=0.4&az=0&el=10&ty=2 overrides the camera
 const Q = new URLSearchParams(window.location.search)

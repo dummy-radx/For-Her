@@ -41,7 +41,7 @@ export default function App() {
             path="/heart"
             element={
               <IframeExperience
-                src="/experiences/love-heart-td/index.html"
+                src="/experiences/love-heart-td/index.html?v=3"
                 title="4,000 Birds, One Heart"
               />
             }
@@ -50,7 +50,7 @@ export default function App() {
             path="/seasons"
             element={
               <IframeExperience
-                src="/experiences/one-tree-four-seasons/index.html"
+                src="/experiences/one-tree-four-seasons/index.html?v=2"
                 title="One Tree, Four Seasons"
               />
             }

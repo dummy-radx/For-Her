@@ -58,18 +58,16 @@ const WORLDS = [
   {
     id: '04',
     to: '/bouquet',
-    title: 'A Bouquet of 36 Roses',
-    subtitle: 'Starlight folded into petals',
+    title: 'A Bouquet of 50 Sunflowers',
+    subtitle: 'Sunlight folded into petals',
     description:
-      'Thirty-six crimson roses unfold from tiny buds over thirty quiet seconds — sculpted entirely from nearly half a million glowing particles.',
-    accent: 'rgba(220, 48, 86, 0.24)',
-    borderAccent: 'rgba(244, 114, 146, 0.45)',
+      'Fifty golden sunflowers unfold from tight buds over thirty quiet seconds — sculpted entirely from half a million glowing particles.',
+    accent: 'rgba(245, 184, 36, 0.24)',
+    borderAccent: 'rgba(255, 212, 82, 0.48)',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="8.5" r="3.5" />
-        <circle cx="7.5" cy="11" r="2.6" />
-        <circle cx="16.5" cy="11" r="2.6" />
-        <path d="M9 13.5 12 21l3-7.5" />
+        <circle cx="12" cy="10" r="3" />
+        <path d="M12 3.2v2.1M12 14.7v6.3M5.2 10h2.1M16.7 10h2.1M7.2 5.2l1.5 1.5M15.3 13.3l1.5 1.5M16.8 5.2l-1.5 1.5M8.7 13.3l-1.5 1.5" />
       </svg>
     ),
   },
@@ -219,7 +217,7 @@ export default function HomePage() {
                   these past ten months, not just for right now, but for forever. So I put together
                   these five little worlds here just for you, my love. A quiet garden where flowers
                   dream, a rose made out of <em>“I love you”</em> in 117 languages, four thousand
-                  birds coming together to form a heart, a bouquet of thirty six roses that will
+                  birds coming together to form a heart, a bouquet of fifty sunflowers that will
                   never fade, and one tree living through every season, just like I want to spend
                   every season of my life right beside you.
                 </p>

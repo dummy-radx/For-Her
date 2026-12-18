@@ -36,7 +36,7 @@ export default function ParticleRoseBouquetExperience() {
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    document.title = 'A Bouquet of 36 Roses · For Sreeparna'
+    document.title = 'A Bouquet of 50 Sunflowers · For Sreeparna'
     return () => {
       document.body.style.overflow = prevOverflow
     }

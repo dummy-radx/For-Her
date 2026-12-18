@@ -18,7 +18,7 @@ function Backdrop() {
         vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.9999, 1.0); }`,
         fragmentShader: `varying vec2 vUv; void main(){
           float d = length((vUv - vec2(0.5, 0.6)) * vec2(1.0, 0.62));
-          vec3 c = mix(vec3(0.03, 0.003, 0.006), vec3(0.002, 0.0, 0.001), smoothstep(0.0, 0.5, d));
+          vec3 c = mix(vec3(0.036, 0.024, 0.004), vec3(0.003, 0.002, 0.001), smoothstep(0.0, 0.52, d));
           gl_FragColor = vec4(c, 1.); }`,
       }),
     []
@@ -96,13 +96,13 @@ export default function Scene({ density, playId, paused, onStats, exportRequest,
 
   return (
     <>
-      <color attach="background" args={['#020001']} />
+      <color attach="background" args={['#030200']} />
       <Backdrop />
       <Bouquet uniforms={uniforms} density={density} onStats={onStats} />
       <CameraRig cam={cam} clock={clock} />
       <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur luminanceThreshold={0.7} luminanceSmoothing={0.25} intensity={0.32} radius={0.55} />
-        <Vignette eskil={false} offset={0.32} darkness={0.7} />
+        <Bloom mipmapBlur luminanceThreshold={0.78} luminanceSmoothing={0.25} intensity={0.28} radius={0.55} />
+        <Vignette eskil={false} offset={0.32} darkness={0.68} />
       </EffectComposer>
     </>
   )
