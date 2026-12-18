@@ -11,7 +11,6 @@ const WORLDS = [
     subtitle: 'Where flowers dream',
     description:
       'A sunlit valley that drifts into firefly twilight — wander the path, listen to the wind, and tap any flower to linger beside it.',
-    meta: '3D Valley · Ambient Sound · Interactive',
     accent: 'rgba(134, 214, 178, 0.22)',
     borderAccent: 'rgba(155, 232, 198, 0.42)',
     icon: (
@@ -30,7 +29,6 @@ const WORLDS = [
     subtitle: '117 tongues, one blooming peony',
     description:
       'Twenty-three thousand whispers of "I love you" gather out of the dark, rise on a glowing stem, and open into a rose above a midnight mirror.',
-    meta: '23,000 Sentences · 117 Scripts · GLSL',
     accent: 'rgba(255, 58, 94, 0.24)',
     borderAccent: 'rgba(255, 118, 146, 0.46)',
     icon: (
@@ -49,7 +47,6 @@ const WORLDS = [
     subtitle: 'A constellation of wings',
     description:
       'Four thousand wireframe birds take flight and dissolve into 460,000 points of light, spelling love across a luminous beating heart.',
-    meta: '460,000 Particles · 117 Languages',
     accent: 'rgba(255, 42, 67, 0.24)',
     borderAccent: 'rgba(255, 92, 114, 0.48)',
     icon: (
@@ -65,7 +62,6 @@ const WORLDS = [
     subtitle: 'Starlight folded into petals',
     description:
       'Thirty-six crimson roses unfold from tiny buds over thirty quiet seconds — sculpted entirely from nearly half a million glowing particles.',
-    meta: '36 Roses · 460,000 Particles',
     accent: 'rgba(220, 48, 86, 0.24)',
     borderAccent: 'rgba(244, 114, 146, 0.45)',
     icon: (
@@ -84,7 +80,6 @@ const WORLDS = [
     subtitle: 'Every year, still growing toward you',
     description:
       'Watch a single tree rise from its roots and carry waves of light through winter snow, spring sakura, summer green, and autumn gold.',
-    meta: 'Interactive Seasons · Moonlight & Lanterns',
     accent: 'rgba(244, 198, 132, 0.22)',
     borderAccent: 'rgba(246, 214, 156, 0.45)',
     icon: (
@@ -287,13 +282,6 @@ export default function HomePage() {
                   <h3 className="world-title">{world.title}</h3>
                   <p className="world-subtitle">{world.subtitle}</p>
                   <p className="world-desc">{world.description}</p>
-                </div>
-
-                <div className="world-card-footer">
-                  <span className="world-meta">{world.meta}</span>
-                  <span className="world-enter">
-                    Enter <span aria-hidden="true">→</span>
-                  </span>
                 </div>
               </Link>
             ))}

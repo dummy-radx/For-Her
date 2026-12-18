@@ -606,9 +606,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
-  padding: 26px 26px 22px;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 26px;
   border-radius: 18px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -718,39 +718,6 @@
   font-size: 13.8px;
   line-height: 1.62;
   color: var(--ink-soft);
-}
-
-.world-card-footer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 220, 230, 0.09);
-}
-
-.world-meta {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
-
-.world-enter {
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.world-card:hover .world-enter {
-  color: var(--gold);
-  transform: translateX(3px);
 }
 
 /* Footer */
