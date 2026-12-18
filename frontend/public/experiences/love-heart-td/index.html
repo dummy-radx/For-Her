@@ -444,9 +444,23 @@ if (!navigator.webdriver) window.ready.then(() => {
   syncPauseUI();
   const togglePause = () => { paused = !paused; syncPauseUI(); };
   const doReplay = () => { t = 0; paused = false; syncPauseUI(); };
-  document.getElementById('btn-pause')?.addEventListener('click', togglePause);
-  document.getElementById('btn-replay')?.addEventListener('click', doReplay);
-  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); togglePause(); } if (e.key === 'r' || e.key === 'R') doReplay(); });
+  const btnPause = document.getElementById('btn-pause');
+  const btnReplay = document.getElementById('btn-replay');
+  btnPause?.addEventListener('click', () => { btnPause.blur(); togglePause(); });
+  btnReplay?.addEventListener('click', () => { btnReplay.blur(); doReplay(); });
+  const handleKey = (code, key) => {
+    if (code === 'Space' || key === ' ') togglePause();
+    else if (code === 'KeyR' || key === 'r' || key === 'R') doReplay();
+  };
+  addEventListener('keydown', e => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.code === 'Space' || e.key === ' ') e.preventDefault();
+    handleKey(e.code, e.key);
+  });
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || e.data?.type !== 'exp-keydown') return;
+    handleKey(e.data.code, e.data.key);
+  });
   const loop = n => { const dt = Math.min(0.1, (n - last) / 1000); last = n; if (!paused) t += dt; if (t >= DUR) t = 0; setTime(t); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 });

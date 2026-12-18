@@ -42,7 +42,8 @@ export default function LoveWordsFlowerExperience() {
       setData({ atlas, flower })
     })
     const onKey = (e) => {
-      if (e.key === 'r' || e.key === 'R') handleReplay()
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.code === 'KeyR' || e.key === 'r' || e.key === 'R') handleReplay()
     }
     window.addEventListener('keydown', onKey)
     return () => {

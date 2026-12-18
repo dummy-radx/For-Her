@@ -415,9 +415,22 @@ function regrow() {
   if (nextBtn) { nextBtn.disabled = true; nextBtn.classList.remove('ready-pulse'); }
   setNextLabel('Growing…');
 }
-nextBtn.onclick = nextSeason;
-document.getElementById('again').onclick = regrow;
-addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); nextSeason(); } });
+const againBtn = document.getElementById('again');
+nextBtn.onclick = () => { nextBtn.blur(); nextSeason(); };
+againBtn.onclick = () => { againBtn.blur(); regrow(); };
+const handleKey = (code, key) => {
+  if (code === 'Space' || key === ' ') nextSeason();
+  else if (code === 'KeyR' || key === 'r' || key === 'R') regrow();
+};
+addEventListener('keydown', (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === 'Space' || e.key === ' ') e.preventDefault();
+  handleKey(e.code, e.key);
+});
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.data?.type !== 'exp-keydown') return;
+  handleKey(e.data.code, e.data.key);
+});
 L.uS.value.set(1e6, 1e6, 1e6, 1e6);
 
 function frame() {

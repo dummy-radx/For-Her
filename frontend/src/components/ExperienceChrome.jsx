@@ -76,7 +76,10 @@ export default function ExperienceChrome({
               key={action.id}
               type="button"
               className={`exp-action-pill ${action.iconOnly ? 'exp-action-pill--icon' : ''}`}
-              onClick={action.onClick}
+              onClick={(e) => {
+                e.currentTarget.blur()
+                action.onClick?.(e)
+              }}
               aria-label={action.ariaLabel || action.label}
               aria-pressed={action.pressed}
               title={action.title || action.label}

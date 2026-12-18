@@ -54,10 +54,11 @@ export default function ParticleRoseBouquetExperience() {
 
   useEffect(() => {
     const on = (e) => {
-      if (e.code === 'Space') { e.preventDefault(); togglePause() }
-      else if (e.key === 'r' || e.key === 'R') handleReplay()
-      else if (e.key === 'f' || e.key === 'F') toggleFullscreen()
-      else if ((e.key === 'e' || e.key === 'E') && progress === null) { setProgress(0); setExportReq({ fps: q.has('xfps') ? Number(q.get('xfps')) : e.shiftKey ? 60 : 30, id: Date.now() }) }
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); togglePause() }
+      else if (e.code === 'KeyR' || e.key === 'r' || e.key === 'R') handleReplay()
+      else if (e.code === 'KeyF' || e.key === 'f' || e.key === 'F') toggleFullscreen()
+      else if ((e.code === 'KeyE' || e.key === 'e' || e.key === 'E') && progress === null) { setProgress(0); setExportReq({ fps: q.has('xfps') ? Number(q.get('xfps')) : e.shiftKey ? 60 : 30, id: Date.now() }) }
     }
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
