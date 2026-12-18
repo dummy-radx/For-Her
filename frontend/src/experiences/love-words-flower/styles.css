@@ -8,3 +8,9 @@
   display: block;
   touch-action: none;
 }
+.flower-shell--free canvas {
+  cursor: grab;
+}
+.flower-shell--free.flower-shell--dragging canvas {
+  cursor: grabbing;
+}

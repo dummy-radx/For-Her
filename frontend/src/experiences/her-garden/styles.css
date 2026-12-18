@@ -46,7 +46,43 @@
 .garden-shell .focus-card strong { font: 500 italic 30px/1.05 var(--serif); }
 .garden-shell .focus-card em { font-style: italic; color: var(--soft); margin-bottom: 12px; }
 
+.garden-shell .garden-cues {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3.2vh, 32px);
+  transform: translate(-50%, 10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(14, 24, 20, 0.42);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: none;
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.garden-shell .garden-cues.on { opacity: 1; transform: translate(-50%, 0); }
+.garden-shell .garden-cue-item { display: inline-flex; align-items: center; gap: 6px; }
+.garden-shell .garden-cue-sep { opacity: 0.48; }
+.garden-shell .cue-icon { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; fill: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.garden-shell .cue-icon--drag { animation: gardenDragSway 2.4s ease-in-out infinite; }
+.garden-shell .cue-scroll-dot { animation: gardenScrollBob 1.9s ease-in-out infinite; }
+.garden-shell .cue-tap-ring { transform-origin: center; animation: gardenTapPulse 2.2s ease-out infinite; }
+@keyframes gardenDragSway { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@keyframes gardenScrollBob { 0%, 100% { transform: translateY(0); opacity: 0.95; } 50% { transform: translateY(3px); opacity: 0.45; } }
+@keyframes gardenTapPulse { 0% { transform: scale(0.75); opacity: 0.9; } 100% { transform: scale(1.2); opacity: 0; } }
+
 @media (max-width: 600px) {
+  .garden-shell .garden-cues { max-width: calc(100vw - 28px); padding: 8px 14px; font-size: 11.5px; gap: 7px; flex-wrap: wrap; justify-content: center; }
   .garden-shell .pill span { display: none; }
   .garden-shell .pill:not(.icon) { width: 44px; padding: 0; justify-content: center; }
   .garden-shell .pill.back-home span { display: inline; }
@@ -55,4 +91,9 @@
   .garden-shell .focus-card .pill { width: auto; padding: 0 16px; }
   .garden-shell .journey { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .garden-shell .dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .garden-shell .dot,
+  .garden-shell .cue-icon--drag,
+  .garden-shell .cue-scroll-dot,
+  .garden-shell .cue-tap-ring { animation: none; }
+}

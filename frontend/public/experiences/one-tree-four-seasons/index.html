@@ -9,15 +9,49 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#05060a;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#gl:active{cursor:grabbing}
+#cue-bar{position:fixed;left:50%;bottom:84px;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,18,.56);color:rgba(255,246,248,.88);font:500 12.5px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;white-space:nowrap;backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);box-shadow:0 8px 26px rgba(0,0,0,.34);pointer-events:none;opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+#cue-bar.on{opacity:1;transform:translate(-50%,0)}
+.cue-item{display:inline-flex;align-items:center;gap:6px}
+.cue-sep{opacity:.42}
+.cue-svg{width:16px;height:16px;flex-shrink:0;opacity:.9}
+.cue-svg--drag{animation:dragSway 2.4s ease-in-out infinite}
+.cue-scroll-dot{animation:scrollBob 1.9s ease-in-out infinite}
+@keyframes dragSway{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes scrollBob{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(3px);opacity:.45}}
 #ui{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
-button{white-space:nowrap;font:600 14px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(6px)}
-button:hover{background:rgba(255,255,255,.2)}
+button{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:600 14px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s ease,border-color .25s ease,opacity .35s ease,transform .2s ease}
+button:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);transform:translateY(-1px)}
+button:disabled{opacity:.48;cursor:default}
+button.ready-pulse{animation:readyGlow 1.4s ease-out 1}
+@keyframes readyGlow{0%{box-shadow:0 0 0 0 rgba(255,220,160,.55)}100%{box-shadow:0 0 0 14px rgba(255,220,160,0)}}
+.kbd{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 5px;border-radius:5px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);font:500 10px/1 ui-monospace,monospace;color:rgba(255,255,255,.78)}
+@media (max-width:600px){.kbd{display:none}#cue-bar{font-size:11.5px;padding:7px 13px;bottom:82px}}
+@media (prefers-reduced-motion:reduce){.cue-svg--drag,.cue-scroll-dot,button.ready-pulse{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
 <canvas id="gl"></canvas>
-<div id="ui"><button id="next">Next season ▸</button><button id="again">↺ Grow again</button></div>
+<div id="cue-bar" class="on" role="status" aria-live="polite">
+  <span class="cue-item">
+    <svg class="cue-svg cue-svg--drag" viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse cx="12" cy="12" rx="9" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="36 8"/>
+      <path d="M18.5 8.8l2 1.2-1.8 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="2" fill="currentColor"/>
+    </svg>
+    <span>Drag to orbit</span>
+  </span>
+  <span class="cue-sep" aria-hidden="true">·</span>
+  <span class="cue-item">
+    <svg class="cue-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="7" y="3.5" width="10" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line class="cue-scroll-dot" x1="12" y1="7.5" x2="12" y2="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Scroll to zoom</span>
+  </span>
+</div>
+<div id="ui"><button id="next" disabled><span id="next-label">Growing…</span><kbd class="kbd">Space</kbd></button><button id="again">↺ Grow again</button></div>
 <script type="module">
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -359,22 +393,40 @@ const col = (k, i) => new THREE.Color(PAL[k][i]);
 const NAMES = ['WINTER', 'SPRING', 'SUMMER', 'AUTUMN'];
 let t0 = performance.now(), next = 0;
 const now = () => (performance.now() - t0) / 1000;
+const nextBtn = document.getElementById('next');
+const nextLabel = document.getElementById('next-label');
+const cueBar = document.getElementById('cue-bar');
+let growReady = false;
+const dismissCue = () => cueBar?.classList.remove('on');
+controls.addEventListener('start', dismissCue);
+renderer.domElement.addEventListener('wheel', dismissCue, { passive: true });
+function setNextLabel(text) { if (nextLabel) nextLabel.textContent = text; }
 function nextSeason() {
   const t = now();
   if (t < GROW + 0.5) return;                       // let it finish growing first
   if (next >= 4) { regrow(); return; }
   for (let k = 0; k < next; k++) if (t - S[k] < 1.6) return;   // one wave at a time
   S[next] = t; L.uS.value.setComponent(next, t); next++;
-  document.getElementById('next').textContent = next >= 4 ? 'Start again ↺' : 'Next season ▸';
+  setNextLabel(next >= 4 ? 'Start again ↺' : 'Next season ▸');
 }
-function regrow() { t0 = performance.now(); next = 0; S.fill(1e6); L.uS.value.set(1e6, 1e6, 1e6, 1e6); document.getElementById('next').textContent = 'Next season ▸'; }
-document.getElementById('next').onclick = nextSeason;
+function regrow() {
+  t0 = performance.now(); next = 0; growReady = false;
+  S.fill(1e6); L.uS.value.set(1e6, 1e6, 1e6, 1e6);
+  if (nextBtn) { nextBtn.disabled = true; nextBtn.classList.remove('ready-pulse'); }
+  setNextLabel('Growing…');
+}
+nextBtn.onclick = nextSeason;
 document.getElementById('again').onclick = regrow;
 addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); nextSeason(); } });
 L.uS.value.set(1e6, 1e6, 1e6, 1e6);
 
 function frame() {
   const t = now();
+  if (!growReady && t >= GROW + 0.5) {
+    growReady = true;
+    if (nextBtn) { nextBtn.disabled = false; nextBtn.classList.add('ready-pulse'); }
+    setNextLabel('Next season ▸');
+  }
   const a = sm(S[0], S[0] + 1.6, t), b = sm(S[1], S[1] + 1.6, t), c = sm(S[2], S[2] + 1.6, t), d = sm(S[3], S[3] + 1.6, t);
   const w = { winter: 1 - a + d, spring: a - b, summer: b - c, autumn: c - d };
   const mixc = (i) => { const o = new THREE.Color(0, 0, 0); for (const k in w) o.add(col(k, i).multiplyScalar(w[k])); return o; };

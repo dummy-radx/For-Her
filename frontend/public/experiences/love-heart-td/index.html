@@ -43,6 +43,13 @@ canvas.ready{opacity:1}
 .cue-text{font:500 13px/1 'SG',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,232,238,.62)}
 @keyframes cueRipple{0%{transform:scale(.55);opacity:.8}100%{transform:scale(2.1);opacity:0}}
 @keyframes cueBeat{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.12);opacity:1}}
+#controls{position:fixed;top:clamp(14px,2.2vw,24px);right:clamp(14px,2.4vw,28px);display:flex;align-items:center;gap:8px;z-index:20;opacity:0;pointer-events:none;transition:opacity 0.6s ease}
+#controls.ready{opacity:1;pointer-events:auto}
+.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(12,8,14,.52);color:rgba(255,245,248,.9);font:500 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);box-shadow:0 4px 20px rgba(0,0,0,.32);transition:background .25s ease,border-color .25s ease,transform .2s ease,color .25s ease}
+.ctrl-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,210,220,.48);color:#fff;transform:translateY(-1px)}
+.ctrl-btn svg{width:15px;height:15px;flex-shrink:0}
+.ctrl-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:5px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font:500 10px/1 'JB',ui-monospace,monospace;color:rgba(255,236,242,.72)}
+@media (max-width:600px){.ctrl-btn span,.ctrl-kbd{display:none}.ctrl-btn{width:40px;padding:0}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
@@ -56,6 +63,19 @@ canvas.ready{opacity:1}
 </div>
 <div id="stage">
 <canvas id="gl"></canvas>
+</div>
+<div id="controls" aria-label="Playback controls">
+  <button type="button" id="btn-pause" class="ctrl-btn" title="Pause or resume (Space)" aria-label="Pause or resume">
+    <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/></svg>
+    <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7.5 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <span id="lbl-pause">Pause</span>
+    <kbd class="ctrl-kbd">Space</kbd>
+  </button>
+  <button type="button" id="btn-replay" class="ctrl-btn" title="Replay (R)" aria-label="Replay">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Replay</span>
+    <kbd class="ctrl-kbd">R</kbd>
+  </button>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -415,7 +435,18 @@ if (!navigator.webdriver) window.ready.then(() => {
   let t = parseFloat(q.get('t') || '0'), paused = q.has('pause'), last = performance.now();
   document.getElementById('gl').classList.add('ready');
   document.getElementById('cue')?.classList.add('done');
-  addEventListener('keydown', e => { if (e.code === 'Space') paused = !paused; if (e.key === 'r' || e.key === 'R') t = 0; });
+  document.getElementById('controls')?.classList.add('ready');
+  const syncPauseUI = () => {
+    document.getElementById('icon-pause').style.display = paused ? 'none' : 'block';
+    document.getElementById('icon-play').style.display = paused ? 'block' : 'none';
+    document.getElementById('lbl-pause').textContent = paused ? 'Resume' : 'Pause';
+  };
+  syncPauseUI();
+  const togglePause = () => { paused = !paused; syncPauseUI(); };
+  const doReplay = () => { t = 0; paused = false; syncPauseUI(); };
+  document.getElementById('btn-pause')?.addEventListener('click', togglePause);
+  document.getElementById('btn-replay')?.addEventListener('click', doReplay);
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); togglePause(); } if (e.key === 'r' || e.key === 'R') doReplay(); });
   const loop = n => { const dt = Math.min(0.1, (n - last) / 1000); last = n; if (!paused) t += dt; if (t >= DUR) t = 0; setTime(t); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 });

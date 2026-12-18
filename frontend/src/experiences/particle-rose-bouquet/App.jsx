@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import Scene from './Scene'
-import ExperienceChrome from '../../components/ExperienceChrome'
+import ExperienceChrome, { CHROME_ICONS } from '../../components/ExperienceChrome'
 import './styles.css'
 
 /*
@@ -33,6 +33,16 @@ export default function ParticleRoseBouquetExperience() {
   const [exportReq, setExportReq] = useState(null)
   const [progress, setProgress] = useState(null)
 
+  const togglePause = useCallback(() => setPaused((p) => !p), [])
+  const handleReplay = useCallback(() => {
+    setPaused(false)
+    setPlayId((n) => n + 1)
+  }, [])
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else document.documentElement.requestFullscreen?.()
+  }, [])
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -44,14 +54,14 @@ export default function ParticleRoseBouquetExperience() {
 
   useEffect(() => {
     const on = (e) => {
-      if (e.code === 'Space') { e.preventDefault(); setPaused((p) => !p) }
-      else if (e.key === 'r' || e.key === 'R') { setPaused(false); setPlayId((n) => n + 1) }
-      else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
+      if (e.code === 'Space') { e.preventDefault(); togglePause() }
+      else if (e.key === 'r' || e.key === 'R') handleReplay()
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen()
       else if ((e.key === 'e' || e.key === 'E') && progress === null) { setProgress(0); setExportReq({ fps: q.has('xfps') ? Number(q.get('xfps')) : e.shiftKey ? 60 : 30, id: Date.now() }) }
     }
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
-  }, [progress])
+  }, [progress, togglePause, handleReplay, toggleFullscreen])
 
   return (
     <div className="bouquet-shell">
@@ -75,7 +85,36 @@ export default function ParticleRoseBouquetExperience() {
         </div>
         {progress !== null && <div className="progress" style={{ transform: `scaleX(${progress})` }} />}
       </div>
-      <ExperienceChrome />
+      <ExperienceChrome
+        actions={[
+          {
+            id: 'pause',
+            label: paused ? 'Resume' : 'Pause',
+            shortcut: 'Space',
+            title: paused ? 'Resume bloom (Space)' : 'Pause bloom (Space)',
+            pressed: paused,
+            icon: paused ? CHROME_ICONS.play : CHROME_ICONS.pause,
+            onClick: togglePause,
+          },
+          {
+            id: 'replay',
+            label: 'Replay',
+            shortcut: 'R',
+            title: 'Replay bloom (R)',
+            icon: CHROME_ICONS.replay,
+            onClick: handleReplay,
+          },
+          {
+            id: 'fullscreen',
+            label: 'Fullscreen',
+            ariaLabel: 'Toggle fullscreen',
+            title: 'Fullscreen (F)',
+            iconOnly: true,
+            icon: CHROME_ICONS.fullscreen,
+            onClick: toggleFullscreen,
+          },
+        ]}
+      />
     </div>
   )
 }
