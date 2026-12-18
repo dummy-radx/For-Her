@@ -122,9 +122,6 @@ export default function HomePage() {
         <header className="hero">
           <p className="hero-eyebrow">A QUIET LITTLE UNIVERSE · KEPT JUST FOR YOU</p>
           <h1 className="hero-title">For Sreeparna</h1>
-          <p className="hero-bengali" lang="bn">
-            আমি তোমায় ভালোবাসি
-          </p>
           <div className="hero-divider" aria-hidden="true">
             <span />
             <i>✦</i>
